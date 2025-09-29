@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Wallet -budget</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f3f5f3, #032232);
+      font-family: 'Segoe UI', sans-serif;
+      /* background-image: url('https://images.pexels.com/photos/4475527/pexels-photo-4475527.jpeg'); */
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .btn-gradient {
+      background: linear-gradient(90deg, #560c6a, #0072ff);
+      border: none;
+      color: white;
+      font-weight: 600;
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(90deg, #0da841, #38f9d7);
+    }
+  </style>
+</head>
+<body>
+
+  <!--************ Navbar************ -->
+  <nav class="navbar navbar-expand-lg navbar-yellow bg-yellow shadow-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">Smart Wallet</a>
+      <div class="d-flex">
+        <span class="navbar-text me-3 text-white"> Welcome, <b id="welcomeUser"></b></span>
+        <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row text-center">
+      <div class="col-md-6 mb-3">
+        <div class="card p-3 bg-success bg-opacity-75">
+          <h5 class="fw-bold">Total Balance</h5>
+          <h3 id="totalBalance"> 0</h3>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="card p-3 bg-danger bg-opacity-75">
+          <h5 class="fw-bold">Total Expense</h5>
+          <h3 id="totalExpense"> 0</h3>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- *****Add Income / Expense*********8 -->
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h5 class="text-success fw-bold"> Add Income</h5>
+          <input type="text" id="incomeType" class="form-control mb-2" placeholder="Income Type">
+          <input type="number" id="incomeAmount" class="form-control mb-2" placeholder="Amount">
+          <button class="btn btn-gradient w-100" onclick="addIncome()">Add Income</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h5 class="text-danger fw-bold"> Add Expense</h5>
+          <input type="text" id="expenseType" class="form-control mb-2" placeholder="Expense Type">
+          <input type="number" id="expenseAmount" class="form-control mb-2" placeholder="Amount">
+          <button class="btn btn-gradient w-100" onclick="addExpense()">Add Expense</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tables -->
+    <div class="row mt-5">
+      <h4 class="text-center mb-3"> Income and Expense Details</h4>
+      <div class="col-md-6">
+        <h5 class="text-success text-center">Income</h5>
+        <table class="table table-striped table-hover text-center">
+          <thead class="table-success">
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Balance</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="incomeTable"></tbody>
+        </table>
+      </div>
+      <div class="col-md-6">
+        <h5 class="text-danger text-center">Expense</h5>
+        <table class="table table-striped table-hover text-center">
+          <thead class="table-danger">
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Balance</th>
+              <th>Date & Time</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let balance = 0, expense = 0;
+    const incomeTable = document.getElementById("incomeTable");
+    const expenseTable = document.getElementById("expenseTable");
+
+    function updateUI() {
+      document.getElementById("totalBalance").innerText = `₹ ${balance}`;
+      document.getElementById("totalExpense").innerText = `₹ ${expense}`;
+    }
+
+    function addIncome() {
+      const type = document.getElementById("incomeType").value;
+      const amt = parseFloat(document.getElementById("incomeAmount").value) || 0;
+      balance += amt;
+      const row = `<tr><td>${type}</td><td>₹${amt}</td><td>₹${balance}</td><td>${new Date().toLocaleString()}</td></tr>`;
+      incomeTable.innerHTML += row;
+      updateUI();
+    }
+
+    function addExpense() {
+      const type = document.getElementById("expenseType").value;
+      const amt = parseFloat(document.getElementById("expenseAmount").value) || 0;
+      balance -= amt; expense += amt;
+      const row = `<tr><td>${type}</td><td>₹${amt}</td><td>₹${balance}</td><td>${new Date().toLocaleString()}</td></tr>`;
+      expenseTable.innerHTML += row;
+      updateUI();
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "login.html";
+    }
+
+
+  
+
+    document.getElementById("welcomeUser").innerText = sessionStorage.getItem("username") || "Guest";
+  </script>
+</body>
+</html>
